@@ -6,7 +6,12 @@ public class KarakterHareketi : MonoBehaviour
 {
 public float donmeHizi = 250f;
 public float hareketHizi = 5f;
-
+public float ziplamaGucu = 7f;
+Rigidbody rb;
+void Start()
+ {
+ rb = gameObject.GetComponent<Rigidbody>();
+ }
 void Update()
 {
 // Horizontal sanal ekseninde tanımlanan sağ-sol yön
@@ -33,6 +38,21 @@ float donmeMiktari = yataydaFareHareketi * donmeHizi * Time. deltaTime;
 // Script dosyasının eklendiği karakter nesnesi Y ekseninde
 // donmeMiktari kadar döndürülür.
 transform.Rotate(Vector3.up, donmeMiktari);
+
+// Jump sanal ekseninde tanımlanan klavyedeki space (boşluk)
+// tuşuna kullanıcı bastığı anda Ziplama metodu çağrılır.
+
 }
+if (Input.GetButtonDown("Jump"))
+{
+ Ziplama(ziplamaGucu);
+}}
+void Ziplama(float ziplamaGucu)
+{
+// Nesnenin Rigidbody’sine AddForce metodu ile Up (Y) ekseni
+// yönünde bir kuvvet uygulanır. Bu nesnenin yukarı doğru
+// zıplamasını sağlar.
+rb.AddForce(Vector3.up * ziplamaGucu, ForceMode.Impulse);
 }
+
 }
