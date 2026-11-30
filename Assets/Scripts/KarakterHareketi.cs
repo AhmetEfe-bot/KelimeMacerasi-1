@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class KarakterHareketi : MonoBehaviour
 {
+public float donmeHizi = 250f;
 public float hareketHizi = 5f;
+
 void Update()
 {
 // Horizontal sanal ekseninde tanımlanan sağ-sol yön
@@ -20,5 +22,17 @@ float xHareket = sagaSolaDegeri * hareketHizi * Time.deltaTime;
 // oyun nesnesini X (yatay) ekseninde xHareket değeri kadar
 // hareket ettirir.
 transform.Translate(new Vector3(xHareket, 0, 0));
+// Farenin sol tuşuna basılı tutuluyor ise
+if (Input.GetMouseButton(0))
+{
+// Fare hareket ettirildiğine Mouse X isimli eksen ile farenin X
+// (yatay) eksendeki değişim değerini alır.
+float yataydaFareHareketi = Input.GetAxis("Mouse X");
+// Dönme miktarı hesaplanır
+float donmeMiktari = yataydaFareHareketi * donmeHizi * Time. deltaTime;
+// Script dosyasının eklendiği karakter nesnesi Y ekseninde
+// donmeMiktari kadar döndürülür.
+transform.Rotate(Vector3.up, donmeMiktari);
+}
 }
 }
